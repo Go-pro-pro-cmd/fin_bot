@@ -1,19 +1,17 @@
 import pandas
 import csv
-import psycopg2
-from psycopg2 import connect
-from config_finans_bot import host, user, password, db_name
 import time, datetime
 from datetime import date
+import sqlite3
 
-# connection = sqlite3.connect('main_db.db')
+connection = sqlite3.connect('main_db.db')
 
 
-connection = psycopg2.connect(
-        host = "127.0.0.1",
-        user = "postgres",
-        password = "postgres",
-        database = "comilfo_expo_finans")
+# connection = psycopg2.connect(
+#         host = "127.0.0.1",
+#         user = "postgres",
+#         password = "postgres",
+#         database = "comilfo_expo_finans")
 
 
 def create_table():
