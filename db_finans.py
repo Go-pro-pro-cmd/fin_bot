@@ -2,16 +2,19 @@ import pandas
 import csv
 import time, datetime
 from datetime import date
-import sqlite3
+import psycopg2
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
-connection = sqlite3.connect('main_db.db')
+#connection = sqlite3.connect('main_db.db')
 
 
-# connection = psycopg2.connect(
-#         host = "127.0.0.1",
-#         user = "postgres",
-#         password = "postgres",
-#         database = "comilfo_expo_finans")
+connection = psycopg2.connect(
+        host = os.getenv("DB_host"),
+        user = os.getenv("DB_user"),
+        password = os.getenv("DB_password"),
+        database = os.getenv("DB_database"))
 
 
 def create_table():
